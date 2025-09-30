@@ -1,0 +1,35 @@
+[package]
+name = "dd-shared-types"
+version = "0.1.0"
+edition = "2021"
+authors = ["Decentralized Decision Team"]
+description = "Unified shared types and interfaces for decentralized decision making ecosystem"
+license = "MIT"
+repository = "https://github.com/decentralized-decision/dd-shared-types"
+homepage = "https://decentralized-decision.com"
+keywords = ["cosmwasm", "types", "interfaces", "decentralized", "decision", "voting", "fair-division"]
+categories = ["cryptography", "finance"]
+
+[lib]
+name = "dd_shared_types"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[features]
+library = []
+default = []
+
+[dependencies]
+cosmwasm-std = "2.2.2"
+ cosmwasm-schema = "2.2.2"
+ cw-storage-plus = "2"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+schemars = "0.8"
+thiserror = "1.0"
+sha2 = "0.10"
+# 修复 ed25519-zebra batch 功能问题 - 启用 alloc 特性
+ed25519-zebra = { version = "4.1.0", features = ["alloc"] }
+
+[dev-dependencies]
+ cosmwasm-schema = "2.2.2"
+ cw-multi-test = "2"
